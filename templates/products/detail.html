@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% block title %}{{ product.name }}{% endblock %}
+{% block content %}
+<section class="page-section product-detail">
+  <div class="container detail-grid">
+    <div class="product-gallery">
+      <img class="main-image" src="{{ product.image.url }}" alt="{{ product.image_alt|default:product.name }}">
+      <div class="thumbnail-row">
+        <img src="{{ product.image.url }}" alt="{{ product.name }} thumbnail 1">
+        <img src="{{ product.image.url }}" alt="{{ product.name }} thumbnail 2">
+        <img src="{{ product.image.url }}" alt="{{ product.name }} thumbnail 3">
+      </div>
+    </div>
+    <div class="product-info">
+      <span class="category-label">{{ product.category.name }}</span>
+      <h1>{{ product.name }}</h1>
+      <div class="product-meta">
+        <span>${{ product.price }}</span>
+        <span>{{ product.rating_avg|floatformat:1 }} star</span>
+        <span>{{ product.stock }} in stock</span>
+      </div>
+      <p>{{ product.description }}</p>
+      <div class="vendor-card">
+        <strong>Vendor</strong>
+        <p>{{ product.vendor.name }}</p>
+      </div>
+      <form class="add-cart-form" id="add-cart-form">
+        {% csrf_token %}
+        <label>Quantity</label>
+        <input type="number" name="quantity" value="1" min="1" max="{{ product.stock }}">
+        <button class="button-primary" type="button" onclick="addToCart({{ product.id }})">Add to Cart</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="container reviews-section">
+    <div class="review-box">
+      <h2>Customer Reviews</h2>
+      {% for review in reviews %}
+      <div class="review-item">
+        <div class="review-header">
+          <span>{{ review.customer.name }}</span>
+          <span>{{ review.rating }} star</span>
+        </div>
+        <p>{{ review.comment }}</p>
+      </div>
+      {% empty %}
+      <p>No reviews yet.</p>
+      {% endfor %}
+    </div>
+    {% if user.is_authenticated and user.role != user.ROLE_VENDOR %}
+    <div class="review-form-card">
+      <h3>Leave a Review</h3>
+      <form method="post" action="{% url 'reviews:add' product_slug=product.slug %}">
+        {% csrf_token %}
+        {{ review_form.as_p }}
+        <button class="button-secondary" type="submit">Submit Review</button>
+      </form>
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="container related-products">
+    <h2>Related Products</h2>
+    <div class="product-grid small-grid">
+      {% for related in related_products %}
+      <article class="product-card">
+        <a href="{{ related.get_absolute_url }}">
+          <img src="{{ related.image.url }}" alt="{{ related.name }}">
+          <div class="product-body">
+            <h3>{{ related.name }}</h3>
+            <span>${{ related.price }}</span>
+          </div>
+        </a>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

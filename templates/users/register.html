@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<section class="page-section auth-page auth-page-pro">
+  <div class="container auth-shell fade-in-up">
+    <div class="auth-showcase slide-in-left">
+      <p class="eyebrow">Start Selling Faster</p>
+      <h2>Create your account and launch in minutes</h2>
+      <p>Customer, vendor, and admin roles are supported with clean workflow routing and secure sessions.</p>
+      <ul class="auth-points">
+        <li>Beautiful responsive interface</li>
+        <li>Built-in validation and clear errors</li>
+        <li>Ready for checkout and order tracking</li>
+      </ul>
+    </div>
+
+    <div class="form-card auth-card pro-card slide-in-right">
+      <p class="eyebrow">Get Started</p>
+      <h2>Create your ShopSphere account</h2>
+      <form method="post" novalidate>
+        {% csrf_token %}
+        <div class="form-grid">
+          <label for="{{ form.name.id_for_label }}">Full Name</label>
+          {{ form.name }}
+          {% if form.name.errors %}<p class="field-error">{{ form.name.errors|join:', ' }}</p>{% endif %}
+
+          <label for="{{ form.email.id_for_label }}">Email</label>
+          {{ form.email }}
+          {% if form.email.errors %}<p class="field-error">{{ form.email.errors|join:', ' }}</p>{% endif %}
+
+          <label for="{{ form.role.id_for_label }}">Account Type</label>
+          {{ form.role }}
+
+          <label for="{{ form.address.id_for_label }}">Address</label>
+          {{ form.address }}
+
+          <label for="{{ form.password1.id_for_label }}">Password</label>
+          {{ form.password1 }}
+          {% if form.password1.errors %}<p class="field-error">{{ form.password1.errors|join:', ' }}</p>{% endif %}
+
+          <label for="{{ form.password2.id_for_label }}">Confirm Password</label>
+          {{ form.password2 }}
+          {% if form.password2.errors %}<p class="field-error">{{ form.password2.errors|join:', ' }}</p>{% endif %}
+
+          {% if form.non_field_errors %}<p class="field-error">{{ form.non_field_errors|join:', ' }}</p>{% endif %}
+        </div>
+        <button class="button-primary w-full glow-btn" type="submit">Create Account</button>
+      </form>
+      <p class="auth-links">Already have an account? <a href="{% url 'users:login' %}">Login here</a>.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

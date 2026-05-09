@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block title %}Shopping Cart{% endblock %}
+{% block content %}
+<section class="page-section cart-page cart-premium">
+  <div class="container">
+    <div class="cart-head">
+      <h1>Your Shopping Cart</h1>
+      <p>Review your selected items before checkout.</p>
+    </div>
+
+    <div class="cart-grid">
+      <div class="cart-items form-card">
+        {% if items %}
+          {% for item in items %}
+          <article class="cart-item">
+            <div class="cart-thumb-wrap">
+              {% if item.image_url %}
+              <img src="{{ item.image_url }}" alt="{{ item.name }}" class="cart-thumb">
+              {% else %}
+              <div class="cart-thumb cart-fallback">No Image</div>
+              {% endif %}
+            </div>
+
+            <div class="cart-main">
+              <h3>{{ item.name }}</h3>
+              <p class="cart-meta">In stock: {{ item.stock }}</p>
+              <div class="quantity-row">
+                <label for="qty-{{ item.product_id }}">Qty</label>
+                <input id="qty-{{ item.product_id }}" type="number" min="1" value="{{ item.quantity }}" onchange="updateCart({{ item.product_id }}, this.value)">
+                <button class="button-secondary" type="button" onclick="removeCart({{ item.product_id }})">Remove</button>
+              </div>
+            </div>
+
+            <div class="cart-price-col">
+              <div class="line-price">${{ item.subtotal|floatformat:2 }}</div>
+              <div class="unit-price">${{ item.price|floatformat:2 }} each</div>
+            </div>
+          </article>
+          {% endfor %}
+        {% else %}
+          <div class="empty-state">Your cart is currently empty. Browse products and add your favorites.</div>
+          <a class="button-primary" href="{% url 'products:list' %}">Continue Shopping</a>
+        {% endif %}
+      </div>
+
+      <aside class="cart-summary form-card">
+        <h2>Order Summary</h2>
+        <div class="summary-line"><span>Subtotal</span><strong>${{ total|floatformat:2 }}</strong></div>
+        <div class="summary-line"><span>Shipping</span><strong>{% if shipping == 0 %}Free{% else %}${{ shipping|floatformat:2 }}{% endif %}</strong></div>
+        <div class="summary-line total"><span>Total</span><strong>${{ grand_total|floatformat:2 }}</strong></div>
+        <p class="summary-note">Free shipping applies for orders above $100.</p>
+        <a class="button-primary w-full" href="{% url 'orders:checkout' %}">Proceed to Checkout</a>
+        <a class="button-secondary w-full" href="{% url 'products:list' %}">Continue Shopping</a>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}

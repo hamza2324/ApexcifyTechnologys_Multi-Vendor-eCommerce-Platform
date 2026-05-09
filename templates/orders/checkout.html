@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Checkout{% endblock %}
+{% block content %}
+<section class="page-section checkout-page">
+  <div class="container checkout-grid">
+    <div class="checkout-form-card">
+      <h2>Shipping & Payment</h2>
+      <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="button-primary" type="submit">Pay Now</button>
+      </form>
+    </div>
+    <aside class="checkout-summary">
+      <h3>Order Summary</h3>
+      {% for item in items %}
+      <div class="summary-item">
+        <span>{{ item.product.name }} x {{ item.quantity }}</span>
+        <span>${{ item.product.price|floatformat:2 }}</span>
+      </div>
+      {% endfor %}
+      <div class="summary-total">
+        <strong>Total</strong>
+        <strong>${{ subtotal|floatformat:2 }}</strong>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}

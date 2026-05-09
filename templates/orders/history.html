@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Order History{% endblock %}
+{% block content %}
+<section class="page-section order-history-page">
+  <div class="container">
+    <h2>Your Orders</h2>
+    {% if orders %}
+    <div class="order-list">
+      {% for order in orders %}
+      <article class="order-card">
+        <h3>{{ order.order_number }}</h3>
+        <p>Status: {{ order.status }}</p>
+        <p>Total: ${{ order.total }}</p>
+        <p>Placed: {{ order.created_at|date:'M d, Y' }}</p>
+        <a class="button-secondary" href="{% url 'orders:detail' order_number=order.order_number %}">View Details</a>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">No orders have been placed yet.</div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

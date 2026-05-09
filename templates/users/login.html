@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<section class="page-section auth-page auth-page-pro">
+  <div class="container auth-shell fade-in-up">
+    <div class="auth-showcase slide-in-left">
+      <p class="eyebrow">ShopSphere Access</p>
+      <h2>Run your commerce operations from one clean workspace</h2>
+      <p>Secure auth, role-aware dashboards, order control, and product management in one place.</p>
+      <ul class="auth-points">
+        <li>Role-based redirects after login</li>
+        <li>Vendor and admin workflow ready</li>
+        <li>Fast product and order operations</li>
+      </ul>
+    </div>
+
+    <div class="form-card auth-card pro-card slide-in-right">
+      <p class="eyebrow">Welcome Back</p>
+      <h2>Sign in to your account</h2>
+      <form method="post" novalidate>
+        {% csrf_token %}
+        <div class="form-grid">
+          <label for="{{ form.username.id_for_label }}">Email</label>
+          {{ form.username }}
+          {% if form.username.errors %}<p class="field-error">{{ form.username.errors|join:', ' }}</p>{% endif %}
+
+          <label for="{{ form.password.id_for_label }}">Password</label>
+          {{ form.password }}
+          {% if form.password.errors %}<p class="field-error">{{ form.password.errors|join:', ' }}</p>{% endif %}
+
+          {% if form.non_field_errors %}<p class="field-error">{{ form.non_field_errors|join:', ' }}</p>{% endif %}
+        </div>
+        <button class="button-primary w-full glow-btn" type="submit">Sign In</button>
+      </form>
+      <p class="auth-links">New user? <a href="{% url 'users:register' %}">Create an account</a>.</p>
+      <p class="auth-links"><a href="{% url 'users:password_reset' %}">Forgot password?</a></p>
+    </div>
+  </div>
+</section>
+{% endblock %}

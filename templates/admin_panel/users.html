@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Manage Users{% endblock %}
+{% block content %}
+<section class="page-section admin-manage-page">
+  <div class="container admin-table">
+    <h2>Users</h2>
+    <table>
+      <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>
+        {% for user in users %}
+        <tr>
+          <td>{{ user.name }}</td>
+          <td>{{ user.email }}</td>
+          <td>{{ user.role }}</td>
+          <td>{{ user.is_active|yesno:'Active,Inactive' }}</td>
+          <td>
+            <form method="post" class="inline-form">
+              {% csrf_token %}
+              <input type="hidden" name="user_id" value="{{ user.id }}">
+              <select name="action">
+                <option value="{{ user.ROLE_CUSTOMER }}">Customer</option>
+                <option value="{{ user.ROLE_VENDOR }}">Vendor</option>
+                <option value="{{ user.ROLE_ADMIN }}">Admin</option>
+                <option value="activate">Activate</option>
+                <option value="deactivate">Deactivate</option>
+              </select>
+              <button type="submit">Update</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

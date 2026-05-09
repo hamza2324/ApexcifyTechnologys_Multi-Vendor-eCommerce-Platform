@@ -1,0 +1,32 @@
+{% load static %}
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="{% url 'products:list' %}">ShopSphere</a>
+    <form class="search-form" id="search-form" action="{% url 'products:list' %}" method="get">
+      <input id="site-search" type="search" name="search" placeholder="Search products..." autocomplete="off">
+      <button type="submit">Search</button>
+      <div id="search-suggestions" class="search-suggestions"></div>
+    </form>
+    <div class="header-actions">
+      <a class="cart-button" href="{% url 'cart:view' %}">Cart <span class="badge">{{ cart_item_count }}</span></a>
+      {% if user.is_authenticated %}
+      <div class="dropdown">
+        <button class="dropdown-toggle">{{ user.name|default:user.email }}</button>
+        <div class="dropdown-menu">
+          <a href="{% url 'users:profile' %}">Profile</a>
+          {% if user.role == user.ROLE_VENDOR %}
+            <a href="{% url 'vendors:dashboard' %}">Vendor Dashboard</a>
+          {% endif %}
+          {% if user.role == user.ROLE_ADMIN %}
+            <a href="{% url 'dashboard:home' %}">Admin Panel</a>
+          {% endif %}
+          <a href="{% url 'users:logout' %}">Logout</a>
+        </div>
+      </div>
+      {% else %}
+      <a class="button-secondary" href="{% url 'users:login' %}">Login</a>
+      <a class="button-primary" href="{% url 'users:register' %}">Sign Up</a>
+      {% endif %}
+    </div>
+  </div>
+</header>

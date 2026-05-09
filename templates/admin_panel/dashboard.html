@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Admin Panel{% endblock %}
+{% block content %}
+<section class="page-section admin-panel">
+  <div class="container admin-grid">
+    <h1>Admin Overview</h1>
+    <div class="summary-row">
+      <div class="summary-card"><h3>Users</h3><p>{{ total_users }}</p></div>
+      <div class="summary-card"><h3>Products</h3><p>{{ total_products }}</p></div>
+      <div class="summary-card"><h3>Orders</h3><p>{{ total_orders }}</p></div>
+      <div class="summary-card"><h3>Revenue</h3><p>${{ revenue|floatformat:2 }}</p></div>
+    </div>
+    <div class="admin-actions">
+      <a class="button-secondary" href="{% url 'dashboard:users' %}">Manage Users</a>
+      <a class="button-secondary" href="{% url 'dashboard:products' %}">Manage Products</a>
+      <a class="button-secondary" href="{% url 'dashboard:orders' %}">Manage Orders</a>
+      <a class="button-secondary" href="{% url 'dashboard:categories' %}">Manage Categories</a>
+      <a class="button-secondary" href="{% url 'dashboard:reviews' %}">Manage Reviews</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ShopSphere{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/main.css' %}?v=20260509b">
+</head>
+<body>
+    {% include 'navbar.html' %}
+    <main class="page-content">
+        {% for message in messages %}
+            <div class="toast {% if message.tags %}toast-{{ message.tags }}{% endif %}">{{ message }}</div>
+        {% endfor %}
+        {% block content %}{% endblock %}
+    </main>
+    {% include 'footer.html' %}
+    <script src="{% static 'js/notifications.js' %}"></script>
+    <script src="{% static 'js/search.js' %}"></script>
+    <script src="{% static 'js/cart.js' %}"></script>
+</body>
+</html>

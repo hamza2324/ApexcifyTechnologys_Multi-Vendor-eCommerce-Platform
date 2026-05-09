@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Manage Products{% endblock %}
+{% block content %}
+<section class="page-section admin-manage-page">
+  <div class="container admin-table">
+    <h2>Products</h2>
+    <table>
+      <thead><tr><th>Name</th><th>Vendor</th><th>Category</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>
+        {% for product in products %}
+        <tr>
+          <td>{{ product.name }}</td>
+          <td>{{ product.vendor.name }}</td>
+          <td>{{ product.category.name }}</td>
+          <td>{{ product.is_active|yesno:'Approved,Rejected' }}</td>
+          <td>
+            <form method="post" class="inline-form">
+              {% csrf_token %}
+              <input type="hidden" name="product_id" value="{{ product.id }}">
+              <button type="submit" name="action" value="approve">Approve</button>
+              <button type="submit" name="action" value="reject">Reject</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

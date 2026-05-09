@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% block title %}Shop Products{% endblock %}
+{% block content %}
+<section class="page-section shop-list">
+  <div class="container">
+    <div class="shop-hero">
+      <h1>Premium Marketplace Collection</h1>
+      <p>Browse curated products from verified vendors with secure checkout.</p>
+      <div class="hero-metrics">
+        <div><strong>{{ total_products }}</strong><span>Live Products</span></div>
+        <div><strong>{{ categories|length }}</strong><span>Categories</span></div>
+        <div><strong>{{ avg_rating|floatformat:1 }}</strong><span>Avg. Rating</span></div>
+      </div>
+    </div>
+
+    <div class="featured-strip">
+      {% for item in featured_products %}
+      <a href="{{ item.get_absolute_url }}" class="featured-pill">
+        <span class="pill-title">{{ item.name }}</span>
+        <span class="pill-meta">${{ item.price }} • {{ item.category.name }}</span>
+      </a>
+      {% endfor %}
+    </div>
+
+    <div class="filters-row">
+      <form class="filter-form" method="get">
+        <input type="text" name="search" placeholder="Search products..." value="{{ search }}">
+        <select name="category">
+          <option value="">All Categories</option>
+          {% for category in categories %}
+          <option value="{{ category.slug }}" {% if category.slug == category_slug %}selected{% endif %}>{{ category.name }}</option>
+          {% endfor %}
+        </select>
+        <input type="number" step="0.01" name="min_price" placeholder="Min" value="{{ min_price }}">
+        <input type="number" step="0.01" name="max_price" placeholder="Max" value="{{ max_price }}">
+        <select name="rating">
+          <option value="">Rating</option>
+          <option value="5" {% if rating == '5' %}selected{% endif %}>5+ stars</option>
+          <option value="4" {% if rating == '4' %}selected{% endif %}>4+ stars</option>
+          <option value="3" {% if rating == '3' %}selected{% endif %}>3+ stars</option>
+          <option value="2" {% if rating == '2' %}selected{% endif %}>2+ stars</option>
+          <option value="1" {% if rating == '1' %}selected{% endif %}>1+ stars</option>
+        </select>
+        <select name="sort">
+          <option value="newest" {% if sort == 'newest' %}selected{% endif %}>Newest</option>
+          <option value="price_asc" {% if sort == 'price_asc' %}selected{% endif %}>Price low to high</option>
+          <option value="price_desc" {% if sort == 'price_desc' %}selected{% endif %}>Price high to low</option>
+          <option value="top_rated" {% if sort == 'top_rated' %}selected{% endif %}>Top rated</option>
+        </select>
+        <button class="button-secondary" type="submit">Apply</button>
+      </form>
+    </div>
+
+    <div class="product-grid">
+      {% for product in products %}
+      <article class="product-card">
+        <a href="{{ product.get_absolute_url }}">
+          <img src="{{ product.image.url }}" alt="{{ product.image_alt|default:product.name }}">
+          <div class="product-body">
+            <span class="chip">{{ product.category.name }}</span>
+            <h3>{{ product.name }}</h3>
+            <p class="product-category">{{ product.description|truncatechars:70 }}</p>
+            <div class="price-row">
+              <span class="price">${{ product.price }}</span>
+              <span class="rating">{{ product.rating_avg|floatformat:1 }} star</span>
+            </div>
+            <p class="vendor-name">By {{ product.vendor.name }}</p>
+          </div>
+        </a>
+      </article>
+      {% empty %}
+      <div class="empty-state">No products found.</div>
+      {% endfor %}
+    </div>
+
+    <div class="pagination-row">
+      {% if page_obj.has_previous %}
+        <a class="button-secondary" href="?page={{ page_obj.previous_page_number }}&search={{ search }}&category={{ category_slug }}&min_price={{ min_price }}&max_price={{ max_price }}&rating={{ rating }}&sort={{ sort }}">Previous</a>
+      {% endif %}
+      <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+      {% if page_obj.has_next %}
+        <a class="button-secondary" href="?page={{ page_obj.next_page_number }}&search={{ search }}&category={{ category_slug }}&min_price={{ min_price }}&max_price={{ max_price }}&rating={{ rating }}&sort={{ sort }}">Next</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

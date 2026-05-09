@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Order {{ order.order_number }}{% endblock %}
+{% block content %}
+<section class="page-section order-detail-page">
+  <div class="container order-detail-card">
+    <div class="order-header">
+      <h2>Order {{ order.order_number }}</h2>
+      <span class="status-pill">{{ order.status }}</span>
+    </div>
+    <div class="timeline">
+      {% for step in timeline %}
+      <div class="timeline-step {% if forloop.counter0 <= current_status_index %}active{% endif %}">
+        <span>{{ step }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="order-details-grid">
+      <div>
+        <h3>Shipping</h3>
+        <p>{{ order.shipping_address }}</p>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p>{{ order.customer_email }}</p>
+        <p>{{ order.customer_phone }}</p>
+      </div>
+    </div>
+    <div class="order-items">
+      <h3>Items</h3>
+      {% for item in order_items %}
+      <div class="order-item-row">
+        <span>{{ item.product.name }} x {{ item.quantity }}</span>
+        <span>${{ item.price|floatformat:2 }}</span>
+      </div>
+      {% endfor %}
+      <div class="order-total">
+        <strong>Total</strong>
+        <strong>${{ order.total|floatformat:2 }}</strong>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

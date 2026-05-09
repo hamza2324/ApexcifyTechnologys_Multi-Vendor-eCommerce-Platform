@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}My Profile{% endblock %}
+{% block content %}
+<section class="page-section profile-page">
+  <div class="container form-card">
+    <h2>Your Profile</h2>
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button class="button-primary" type="submit">Save Profile</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,23 @@
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <h4>ShopSphere</h4>
+      <p>Modern multi-vendor marketplace built for growth.</p>
+    </div>
+    <div>
+      <h5>Quick Links</h5>
+      <ul>
+        <li><a href="{% url 'products:list' %}">Shop</a></li>
+        <li><a href="{% url 'cart:view' %}">Cart</a></li>
+        <li><a href="{% url 'users:profile' %}">Profile</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Newsletter</h5>
+      <form class="newsletter-form">
+        <input type="email" placeholder="Email address" required>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </div>
+</footer>

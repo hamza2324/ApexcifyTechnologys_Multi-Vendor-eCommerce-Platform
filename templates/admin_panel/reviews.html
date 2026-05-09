@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Manage Reviews{% endblock %}
+{% block content %}
+<section class="page-section admin-manage-page">
+  <div class="container admin-table">
+    <h2>Reviews</h2>
+    <table>
+      <thead><tr><th>Product</th><th>Customer</th><th>Rating</th><th>Comment</th><th>Actions</th></tr></thead>
+      <tbody>
+        {% for review in reviews %}
+        <tr>
+          <td>{{ review.product.name }}</td>
+          <td>{{ review.customer.email }}</td>
+          <td>{{ review.rating }}</td>
+          <td>{{ review.comment }}</td>
+          <td>
+            <form method="post">
+              {% csrf_token %}
+              <input type="hidden" name="review_id" value="{{ review.id }}">
+              <button class="button-secondary" type="submit">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

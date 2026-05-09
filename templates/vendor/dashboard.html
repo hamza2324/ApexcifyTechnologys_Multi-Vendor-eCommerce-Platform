@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% block title %}Vendor Dashboard{% endblock %}
+{% block content %}
+<section class="page-section vendor-dashboard">
+  <div class="container vendor-grid">
+    <aside class="vendor-sidebar">
+      <h2>Vendor Controls</h2>
+      <a class="button-secondary" href="{% url 'vendors:product_add' %}">Add Product</a>
+      <a class="button-secondary" href="#orders">Orders</a>
+    </aside>
+    <div class="vendor-main">
+      <div class="summary-row">
+        <div class="summary-card">
+          <h3>Total Sales</h3>
+          <p>${{ total_sales|floatformat:2 }}</p>
+        </div>
+        <div class="summary-card">
+          <h3>Orders</h3>
+          <p>{{ orders_count }}</p>
+        </div>
+        <div class="summary-card">
+          <h3>Revenue</h3>
+          <p>${{ revenue|floatformat:2 }}</p>
+        </div>
+      </div>
+      <div class="section-block">
+        <h3>Products</h3>
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>Name</th><th>Stock</th><th>Price</th><th>Actions</th></tr></thead>
+            <tbody>
+            {% for product in products %}
+            <tr>
+              <td>{{ product.name }}</td>
+              <td>{{ product.stock }}</td>
+              <td>${{ product.price }}</td>
+              <td>
+                <a href="{% url 'vendors:product_edit' product.id %}">Edit</a>
+                <a href="{% url 'vendors:product_delete' product.id %}">Delete</a>
+              </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="4">No products yet.</td></tr>
+            {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="section-block" id="orders">
+        <h3>Recent Orders</h3>
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>Order</th><th>Product</th><th>Status</th><th>Update</th></tr></thead>
+            <tbody>
+            {% for item in order_items %}
+            <tr>
+              <td>{{ item.order.order_number }}</td>
+              <td>{{ item.product.name }}</td>
+              <td>{{ item.status }}</td>
+              <td>
+                <form method="post" action="{% url 'vendors:order_item_status' item.id %}">
+                  {% csrf_token %}
+                  <select name="status">
+                    {% for key,label in status_choices %}
+                    <option value="{{ key }}" {% if item.status == key %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                  </select>
+                  <button class="button-secondary" type="submit">Update</button>
+                </form>
+              </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="4">No order items found.</td></tr>
+            {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
